@@ -141,7 +141,7 @@ class Component extends DCLogic {
     const L = PT.map((t, i) => ks[i] > 0 ? 'radial-gradient(ellipse ' + (CS.rx * ks[i]).toFixed(2) + '% ' + (CS.ry * ks[i]).toFixed(2) + '% at ' + t.x + '% ' + t.y + '%, #000 40%, transparent 100%)' : 'radial-gradient(ellipse 0.1% 0.1% at 0% 0%, transparent, transparent)');
     if (s.gk > 0) L.push('radial-gradient(ellipse ' + (130 * s.gk).toFixed(1) + '% ' + (260 * s.gk).toFixed(1) + '% at 50% 45%, #000 50%, transparent 100%)');
     const maskCss = '-webkit-mask-image: ' + L.join(', ') + '; mask-image: ' + L.join(', ');
-    const pts = PT.map((t, i) => ({ ...t, todo: ks[i] === 0, done: ks[i] > 0, apply: () => this.applyPt(i) }));
+    const pts = PT.map((t, i) => ({ ...t, todo: ks[i] === 0, done: ks[i] > 0, hide: ks[i] > 0 ? 'pointer-events: none' : '', apply: () => this.applyPt(i) }));
     const head = 66 + 192 * p;
     const msg = nDone === 0 ? 'Toque nos pontos dourados sobre ' + CS.area + ' para começar.' : nDone < nP ? 'Isso! Faltam ' + (nP - nDone) + (nP - nDone === 1 ? ' ponto.' : ' pontos.') : s.gk >= 1 ? CS.done : 'Finalizando o resultado…';
     const stage = s.peek || nDone === 0 ? 'Antes' : s.gk >= 1 ? 'Depois' : 'Aplicando';
@@ -758,14 +758,12 @@ ${(v.cases||[]).map((k) => html`
 <img src="${v.cs.b}" alt="${v.cs.altB}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" />
 <img src="${v.cs.a}" alt="${v.cs.altA}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s; opacity: ${v.afterOp}; ${v.maskCss}" />
 ${(v.pts||[]).map((t) => html`
-<button type="button" onClick="${t.apply}" aria-label="${t.label}" style="position: absolute; left: ${t.x}%; top: ${t.y}%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: inherit">
+<button type="button" onClick="${t.apply}" aria-label="${t.label}" style="position: absolute; left: ${t.x}%; top: ${t.y}%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: inherit; ${t.hide}">
 ${t.todo ? html`
 <span aria-hidden="true" class="ping" style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: rgba(233,211,163,.9)"></span>
 <span aria-hidden="true" style="position: relative; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6E2, #E9D3A3 45%, #9C7A45); box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 4px 10px rgba(0,0,0,.35)"></span>
 ` : null}
-${t.done ? html`
-<span aria-hidden="true" class="pop" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #F3E3C0; display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #F3E3C0"></span></span>
-` : null}
+
 </button>
 `)}
 <span class="pop" style="position: absolute; left: 14px; top: 14px; background: rgba(22,22,22,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #F3E3C0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(233,211,163,.4)">${v.stage}</span>

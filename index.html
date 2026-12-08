@@ -23,8 +23,9 @@
 .goldbtn{background:linear-gradient(135deg,#9C7A45,#F3E3C0 42%,#C9A266 62%,#8A6A3B)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px -14px rgba(138,106,59,.8)}.goldtxt{background:linear-gradient(110deg,#7A5C33 15%,#D9B77E 45%,#8A6A3B 65%,#B8925A 85%);-webkit-background-clip:text;background-clip:text;color:transparent}.eye{font-size:12px;letter-spacing:2.6px;text-transform:uppercase;font-weight:700;color:#8A6A3B;display:inline-flex;align-items:center;gap:10px}.eye::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,#F3E3C0,#9C7A45)}.sim{cursor:url(img/cursor-seringa.svg) 3 36,crosshair}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes fall{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}100%{transform:translateY(300px);opacity:0}}@keyframes sh{from{background-position:-150% 0}to{background-position:250% 0}}.draw{stroke-dasharray:1}.sheen{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:200% 100%;animation:sh 3.2s ease-in-out infinite}.drop{position:absolute;top:0;width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.35));animation:fall 1.2s ease-in infinite}.d2{animation-delay:.4s}.d3{animation-delay:.8s}
 @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}@keyframes slideY{0%,100%{transform:translateY(-18px)}50%{transform:translateY(18px)}}@keyframes dashloop{0%{stroke-dashoffset:1}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}@keyframes spinS{to{transform:rotate(360deg)}}@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}@keyframes popin{0%,30%{transform:scale(0);opacity:0}45%,85%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}.breath{animation:breath 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.slideY{animation:slideY 5s ease-in-out infinite}.dashloop{stroke-dasharray:1;animation:dashloop 4.5s ease-in-out infinite}.dl2{animation-delay:.7s}.spinS{animation:spinS 40s linear infinite;transform-box:fill-box;transform-origin:center}.b1{animation:bounce 1.2s infinite}.b2{animation:bounce 1.2s .15s infinite}.b3{animation:bounce 1.2s .3s infinite}.popin{animation:popin 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ich{0%{opacity:0;transform:translate3d(var(--x),var(--y),0) rotate(var(--r)) scale(1.8);filter:blur(14px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}@keyframes glint{0%,100%{color:inherit;text-shadow:none}45%{color:#FFF1CF;text-shadow:0 0 18px rgba(243,217,160,.9),0 0 40px rgba(212,175,110,.5)}}@keyframes gglint{0%,100%{color:#C9A266;text-shadow:none}50%{color:#FFF3D6;text-shadow:0 0 16px rgba(243,217,160,.9)}}@keyframes ifade{from{opacity:0;transform:translateY(-12px) scale(.9)}to{opacity:1;transform:none}}@keyframes iline{to{width:min(70vw,520px)}}@keyframes silk{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}@keyframes silkmove{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}@keyframes izoom{from{transform:scale(1.18)}to{transform:scale(1)}}@keyframes blob{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vh)}}@keyframes bokeh{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(30px,-40px);opacity:.55}}@keyframes beam{0%{left:-30%}100%{left:130%}}@keyframes dust{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-180px) scale(1);opacity:0}}@keyframes sceneOut{to{opacity:0;transform:scale(1.06)}}@keyframes phraseOut{to{opacity:0;transform:scale(1.12);filter:blur(6px)}}@keyframes ptUp{to{transform:translateY(-101%)}}@keyframes ptDown{to{transform:translateY(101%)}}@keyframes seam{to{border-color:rgba(233,211,163,.9)}}
-.ich{display:inline-block;opacity:0;animation:ich 1.25s cubic-bezier(.2,.75,.15,1) var(--d) forwards,glint .9s ease var(--g) 1}.igold .ich{color:#C9A266;font-style:italic;animation:ich 1.25s cubic-bezier(.2,.75,.15,1) var(--d) forwards,gglint 1.6s ease-in-out var(--g) infinite}.ifade{opacity:0;animation:ifade 1.2s .2s ease forwards}.ifade2{opacity:0;animation:ifade 1s 3.3s ease forwards}.iline{animation:iline 1.4s 3s cubic-bezier(.2,.7,.2,1) forwards}.isilk{stroke-dasharray:1;stroke-dashoffset:1;animation:silk 3.2s .2s ease forwards,silkmove 6s ease-in-out infinite}.s2{animation-delay:.5s,1s}.s3{animation-delay:.8s,2s}.izoom{animation:izoom 6.5s cubic-bezier(.2,.7,.2,1) forwards}.iblob{animation:blob 9s ease-in-out infinite}.iblob2{animation:blob 11s ease-in-out -4s infinite reverse}.ibokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(243,227,192,.8),rgba(243,227,192,0) 70%);filter:blur(2px);animation:bokeh 7s ease-in-out infinite}.ibeam{animation:beam 1.8s 2.7s cubic-bezier(.5,0,.3,1) forwards}.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#F3E3C0;box-shadow:0 0 8px #E9D3A3;opacity:0;animation:dust 4s ease-in infinite;pointer-events:none}.intro-out .iscene{animation:sceneOut .6s ease forwards}.intro-out .iphrase{animation:phraseOut .6s ease forwards}.intro-out .ipt{animation:seam .3s ease forwards,ptUp 1s cubic-bezier(.75,0,.2,1) .35s forwards}.intro-out .ipb{animation:seam .3s ease forwards,ptDown 1s cubic-bezier(.75,0,.2,1) .35s forwards}.is-intro .up{animation-play-state:paused}.htxt,.hmax{pointer-events:none}.hmax>*{pointer-events:auto}.hgap{pointer-events:none}
+@keyframes ich{0%{opacity:0;transform:translate3d(var(--x),var(--y),0) rotate(var(--r)) scale(1.8);filter:blur(14px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}@keyframes glint{0%,100%{text-shadow:none}45%{color:#FFF1CF;text-shadow:0 0 18px rgba(243,217,160,.9),0 0 40px rgba(212,175,110,.5)}}@keyframes gglint{0%,100%{color:#C9A266;text-shadow:none}50%{color:#FFF3D6;text-shadow:0 0 16px rgba(243,217,160,.9)}}@keyframes iline{to{width:min(70vw,520px)}}@keyframes flick{0%{opacity:0}12%{opacity:.7}16%{opacity:.1}24%{opacity:.85}30%{opacity:.35}100%{opacity:1}}@keyframes bIn{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}@keyframes sIn{from{opacity:0;transform:scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes sOut{to{opacity:0;transform:scale(1.06);filter:blur(8px)}}@keyframes spin3{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}@keyframes ba{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}@keyframes dust{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-180px) scale(1);opacity:0}}@keyframes flash{to{transform:scale(320)}}@keyframes fadeO{to{opacity:0}}
+.ich{display:inline-block;opacity:0;animation:ich 1.2s cubic-bezier(.2,.75,.15,1) var(--d) forwards,glint .9s ease var(--g) 1}.igold .ich{color:#C9A266;font-style:italic;animation:ich 1.2s cubic-bezier(.2,.75,.15,1) var(--d) forwards,gglint 1.6s ease-in-out var(--g) infinite}.igoldtxt{color:#D4AF6E}.iline{animation:iline 1.2s 7.6s cubic-bezier(.2,.7,.2,1) forwards}.ibeam2{opacity:0;animation:flick 1.4s .3s linear forwards}.ibrand{--bs:2.4;--nf:19px;display:flex;align-items:center;gap:calc(10px * var(--bs));color:#F3E3C0;transform-origin:0 0;opacity:0;animation:bIn 1.3s 1s cubic-bezier(.2,.7,.2,1) forwards;transition:color 1s ease}.isc2{--cw:210px;--ch:260px;--R:300px;opacity:0;animation:sIn .9s 2.3s cubic-bezier(.2,.7,.2,1) forwards,sOut .6s 5.5s ease forwards}.iring{animation:spin3 8s linear infinite}.iafter{opacity:0;animation:ba 2.6s ease-in-out infinite}.ip2a{opacity:0;animation:bIn 1s 2.9s ease forwards}.ip2b{opacity:0;animation:bIn 1s 3.4s ease forwards}.isc3{opacity:0;animation:sIn .4s 5.8s ease forwards}.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#F3E3C0;box-shadow:0 0 8px #E9D3A3;opacity:0;animation:dust 4s ease-in infinite;pointer-events:none}.intro-out .iflash{animation:flash 1s cubic-bezier(.6,0,.3,1) forwards}.intro-out .iscene{animation:fadeO .35s ease .85s forwards}.intro-out .ibrand{color:#2A1F1A}.intro-out .ibg{animation:fadeO .6s ease .3s forwards}.intro-out .ibd{animation:sIn .6s ease .3s forwards}.intro-out .iskip{opacity:0}.in-intro #navbrand{opacity:0}#navbrand{transition:opacity .2s}.is-intro .up{animation-play-state:paused}
+@media (max-width:760px){.ibrand{--bs:1.4;--nf:clamp(15px,4vw,19px)}.isc2{--cw:140px;--ch:180px;--R:165px}}.htxt,.hmax{pointer-events:none}.hmax>*{pointer-events:auto}.hgap{pointer-events:none}
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.range{width:100%;accent-color:#B08D57;height:44px}.ring{--r:340px}.mcta{display:none}#prog{transform:scaleX(0)}
 @keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes par{from{transform:translateY(80px)}to{transform:translateY(-80px)}}@keyframes hz{to{transform:scale(1.1) translateY(50px);opacity:.55}}@keyframes ht{to{transform:translateY(-70px);opacity:0}}@keyframes prg{to{transform:scaleX(1)}}
 @supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 25%}.grow{animation:grow linear both;animation-timeline:view();animation-range:entry 30% cover 45%}.par{animation:par linear both;animation-timeline:view()}.hz{animation:hz linear both;animation-timeline:scroll();animation-range:0 800px}.ht{animation:ht linear both;animation-timeline:scroll();animation-range:150px 700px}#prog{animation:prg linear both;animation-timeline:scroll()}.draw{animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}
@@ -64,12 +65,17 @@ class Component extends DCLogic {
   }
   endIntro() {
     if (this.state.intro) return;
-    this.setState({ intro: 1 });
-    this._timers.push(setTimeout(() => this.setState({ intro: 2 }), 1450));
+    let fly = '';
+    try {
+      const a = document.getElementById('introbrand'), b = document.getElementById('navbrand');
+      if (a && b) { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); const sc = rb.height / ra.height; fly = 'transform: translate(' + (rb.left - ra.left).toFixed(1) + 'px, ' + (rb.top - ra.top).toFixed(1) + 'px) scale(' + sc.toFixed(4) + '); transition: transform 1.15s cubic-bezier(.7,0,.2,1), color 1s ease; opacity: 1; animation: none'; }
+    } catch (err) {}
+    this.setState({ intro: 1, fly });
+    this._timers.push(setTimeout(() => this.setState({ intro: 2 }), 1350));
   }
   componentDidMount() {
     const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || this.props.intro === false) this.setState({ intro: 2 }); else this._timers.push(setTimeout(() => this.endIntro(), 5200));
+    if (reduce || this.props.intro === false) this.setState({ intro: 2 }); else this._timers.push(setTimeout(() => this.endIntro(), 8900));
     this._t = setInterval(() => { if (this.state.auto) this.setState({ spot: (this.state.spot + 1) % 5 }); }, 2600);
   }
   componentWillUnmount() { clearInterval(this._t); if (this._raf) cancelAnimationFrame(this._raf); this._anims.forEach(cancelAnimationFrame); this._timers.forEach(clearTimeout); if (this._hraf) cancelAnimationFrame(this._hraf); }
@@ -224,9 +230,10 @@ class Component extends DCLogic {
       peekOff: () => this.setState({ peek: false }),
       accent:
  this.props.accent ?? '#2A1F1A',
-      introOn: s.intro < 2 && (this.props.intro ?? true), introCls: s.intro === 1 ? 'intro-out' : '', rootCls: s.intro === 0 && (this.props.intro ?? true) ? 'is-intro' : '',
+      introOn: s.intro < 2 && (this.props.intro ?? true), introCls: s.intro === 1 ? 'intro-out' : '', rootCls: (this.props.intro ?? true) ? ((s.intro === 0 ? 'is-intro ' : '') + (s.intro < 2 ? 'in-intro' : '')) : '', flyStyle: s.fly || '',
+      iCases: [['img/labios1-antes.jpg', 'img/labios1-depois.jpg', 'Lábios'], ['img/labios2-antes.jpg', 'img/labios2-depois.jpg', 'Lábios'], ['img/testa-antes.jpg', 'img/testa-depois.jpg', 'Testa · toxina'], ['img/labios3-antes.jpg', 'img/labios3-depois.jpg', 'Lábios']].map((c, i) => ({ b: c[0], a: c[1], label: 'Antes → depois · ' + c[2], tf: 'rotateY(' + (i * 90) + 'deg) translateZ(var(--R))', dl: (-i * 0.65).toFixed(2) + 's' })),
       skipIntro: () => this.endIntro(),
-      iLines: (() => { const R = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }; let k = 0; return [['Sua', 'beleza,'], ['realçada'], ['com', 'naturalidade.']].map((ws) => ({ words: ws.map((w) => { const gold = w === 'realçada'; return { cls: gold ? 'igold' : '', ch: Array.from(w).map((t, j) => { k++; const st = '--x: ' + Math.round((R(k) - 0.5) * 700) + 'px; --y: ' + Math.round((R(k + 50) - 0.5) * 500) + 'px; --r: ' + Math.round((R(k + 99) - 0.5) * 120) + 'deg; --d: ' + (0.6 + k * 0.045).toFixed(3) + 's; --g: ' + (gold ? (2.5 + j * 0.13) : (2.6 + k * 0.035)).toFixed(3) + 's'; return { t, st }; }) }; }) })); })(),
+      iLines: (() => { const R = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }; let k = 0; return [['Sua', 'beleza,'], ['realçada'], ['com', 'naturalidade.']].map((ws) => ({ words: ws.map((w) => { const gold = w === 'realçada'; return { cls: gold ? 'igold' : '', ch: Array.from(w).map((t, j) => { k++; const st = '--x: ' + Math.round((R(k) - 0.5) * 700) + 'px; --y: ' + Math.round((R(k + 50) - 0.5) * 500) + 'px; --r: ' + Math.round((R(k + 99) - 0.5) * 120) + 'deg; --d: ' + (5.9 + k * 0.035).toFixed(3) + 's; --g: ' + (gold ? (7.3 + j * 0.13) : (7.4 + k * 0.03)).toFixed(3) + 's'; return { t, st }; }) }; }) })); })(),
       bokeh: Array.from({ length: 12 }, (_, i) => { const sz = 8 + (i * 13) % 34; return { st: 'width: ' + sz + 'px; height: ' + sz + 'px; left: ' + ((i * 41 + 7) % 100) + '%; top: ' + ((i * 29 + 13) % 100) + '%; animation-delay: -' + ((i * 0.9) % 7).toFixed(1) + 's; animation-duration: ' + (6 + (i % 4) * 1.5) + 's' }; }),
       dust: Array.from({ length: 18 }, (_, i) => ({ st: 'left: ' + ((i * 37 + 11) % 100) + '%; top: ' + (45 + (i * 23) % 55) + '%; animation-delay: ' + ((i * 0.43) % 4).toFixed(2) + 's; animation-duration: ' + (3.2 + (i % 5) * 0.5).toFixed(1) + 's' })),
       spotNow: (() => { const h = spots[s.spot] || spots[0]; const ex = 29, ey = 76, gx = h.x - 3.2; return { ...h, ex, ey, pts: ex + ',' + ey + ' ' + ex + ',' + h.y + ' ' + gx.toFixed(2) + ',' + h.y }; })(),
@@ -268,38 +275,52 @@ Component.prototype.render = function () {
 <div class="${v.rootCls}" style="font-family: 'Manrope', system-ui, sans-serif; color: #2A1F1A; background: #F6F1EB; overflow-x: clip">
 ${v.introOn ? html`
 <div class="${v.introCls}" onClick="${v.skipIntro}" style="position: fixed; inset: 0; z-index: 200; overflow: hidden; color: #F6F1EB; cursor: pointer">
-<div class="ipanel ipt" style="position: absolute; left: 0; right: 0; top: 0; height: 50.5%; background: #140E0B; border-bottom: 1px solid rgba(233,211,163,0)"></div>
-<div class="ipanel ipb" style="position: absolute; left: 0; right: 0; bottom: 0; height: 50.5%; background: #140E0B; border-top: 1px solid rgba(233,211,163,0)"></div>
-<div class="iscene" style="position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse 75% 65% at 50% 48%, #3B2A1F 0%, #1E1612 52%, #120D0A 100%)">
-<div aria-hidden="true" class="izoom" style="position: absolute; inset: -6%; pointer-events: none">
-<div class="iblob" style="position: absolute; left: 30%; top: 25%; width: 46vmax; height: 46vmax; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,110,.30), rgba(212,175,110,0) 65%); filter: blur(10px)"></div>
-<div class="iblob2" style="position: absolute; right: 10%; bottom: 0; width: 38vmax; height: 38vmax; border-radius: 50%; background: radial-gradient(circle, rgba(156,122,69,.28), rgba(156,122,69,0) 65%); filter: blur(14px)"></div>
-<svg viewBox="0 0 1440 900" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none" stroke-linecap="round">
-<path class="isilk" pathLength="1" d="M-40 640 C 260 520, 520 780, 820 620 S 1300 470, 1500 560" stroke="url(#igs)" stroke-width="1.6"></path>
-<path class="isilk s2" pathLength="1" d="M-40 690 C 300 580, 560 820, 860 660 S 1320 520, 1500 610" stroke="url(#igs)" stroke-width="1"></path>
-<path class="isilk s3" pathLength="1" d="M-40 260 C 280 360, 600 140, 900 250 S 1300 380, 1500 300" stroke="url(#igs)" stroke-width="1"></path>
-<defs><linearGradient id="igs" x1="0" x2="1"><stop offset="0" stop-color="#C9A266" stop-opacity="0"></stop><stop offset=".5" stop-color="#F3E3C0" stop-opacity=".7"></stop><stop offset="1" stop-color="#C9A266" stop-opacity="0"></stop></linearGradient></defs>
-</svg>
-<div style="position: absolute; left: 50%; top: 50%; width: min(115vw, 1100px); aspect-ratio: 1; transform: translate(-50%, -50%); perspective: 1200px">
-<div class="orb" style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(217,183,126,.18)"><span style="position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #F3E3C0; box-shadow: 0 0 22px 4px #E9D3A3"></span></div>
-<div class="orb2" style="position: absolute; inset: 16%; border-radius: 50%; border: 1px dashed rgba(217,183,126,.14)"></div>
-</div>
-${(v.bokeh||[]).map((b) => html`<span class="ibokeh" style="${b.st}"></span>`)}
+<div class="iscene" style="position: absolute; inset: 0; background: #070504">
+<div aria-hidden="true" class="ibeam2" style="position: absolute; left: 50%; top: -6%; width: min(110vw, 1000px); height: 112%; transform: translateX(-50%); background: radial-gradient(ellipse 55% 75% at 50% 0%, rgba(255,236,205,.34), rgba(255,226,180,.09) 48%, rgba(255,226,180,0) 72%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(8px); pointer-events: none"></div>
+<div aria-hidden="true" class="ibeam2" style="position: absolute; left: 50%; bottom: 4%; width: min(90vw, 820px); height: 22%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(221,208,189,.20), rgba(221,208,189,0) 70%); pointer-events: none"></div>
 ${(v.dust||[]).map((d) => html`<span class="dust" style="${d.st}"></span>`)}
-<div class="ibeam" style="position: absolute; top: -20%; bottom: -20%; width: 22%; left: -30%; background: linear-gradient(100deg, transparent, rgba(255,240,210,.14), transparent); transform: skewX(-18deg)"></div>
+
+<div class="isc2" style="position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none">
+<div style="display: grid; justify-items: center; gap: 4vh; margin-top: 10vh">
+<div style="position: relative; width: var(--cw); height: var(--ch); perspective: 1300px">
+<div class="iring" style="position: absolute; inset: 0; transform-style: preserve-3d">
+${(v.iCases||[]).map((k) => html`
+<div style="position: absolute; inset: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(233,211,163,.55); background: #000; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 40px -10px rgba(233,211,163,.25); transform: ${k.tf}">
+<img src="${k.b}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" />
+<img src="${k.a}" alt="" class="iafter" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation-delay: ${k.dl}" />
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,5,4,0) 55%, rgba(7,5,4,.75))"></div>
+<span style="position: absolute; left: 10px; bottom: 10px; font: 700 9px Manrope, sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: #F3E3C0">${k.label}</span>
 </div>
-<div class="iphrase" style="position: relative; z-index: 2; text-align: center; padding: 0 20px; pointer-events: none">
-<img src="img/simbolo-dourado.svg" alt="" class="ifade" style="height: clamp(40px, 5vw, 60px); width: auto; display: block; margin: 0 auto 3vh" />
-<h2 aria-label="Sua beleza, realçada com naturalidade." style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(58px, 11vw, 176px); line-height: .98; letter-spacing: -1px">
+`)}
+</div>
+</div>
+<div style="text-align: center; padding: 0 20px">
+<p class="ip2a" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4.4vw, 58px); font-weight: 500; line-height: 1.05">Resultados <em class="igoldtxt">reais</em>.</p>
+<p class="ip2b" style="margin: 1.4vh 0 0; font-family: 'Cinzel', serif; font-size: clamp(11px, 1.2vw, 15px); letter-spacing: 5px; text-transform: uppercase; color: #D9B77E">Naturalidade em cada detalhe</p>
+</div>
+</div>
+</div>
+
+<div class="isc3" style="position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none">
+<div style="text-align: center; padding: 0 18px; margin-top: 8vh">
+<h2 aria-label="Sua beleza, realçada com naturalidade." style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(56px, 10.5vw, 168px); line-height: .98; letter-spacing: -1px">
 ${(v.iLines||[]).map((ln) => html`<span aria-hidden="true" style="display: block">
 ${(ln.words||[]).map((w) => html`<span class="${w.cls}" style="display: inline-block; white-space: nowrap; margin: 0 .12em">${(w.ch||[]).map((c) => html`<span class="ich" style="${c.st}">${c.t}</span>`)}</span>`)}
 </span>`)}
 </h2>
 <div aria-hidden="true" class="iline" style="height: 1px; width: 0; margin: 4vh auto 0; background: linear-gradient(90deg, transparent, #E9D3A3, transparent)"></div>
-<p class="ifade2" style="margin: 2vh 0 0; font-family: 'Cinzel', serif; font-size: clamp(12px, 1.3vw, 16px); letter-spacing: 6px; text-transform: uppercase; color: #D9B77E">Dra. Candida Tannus · Harmonização facial</p>
 </div>
-<button type="button" onClick="${v.skipIntro}" style="position: absolute; z-index: 3; bottom: 22px; left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; border: 1px solid rgba(217,183,126,.35); color: #D9B77E; font: 600 12px Manrope, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer">Pular abertura</button>
 </div>
+<div aria-hidden="true" class="iflash" style="position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #DDD0BD; transform: scale(0)"></div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 9vh; z-index: 3; display: flex; justify-content: center; pointer-events: none">
+<div id="introbrand" class="ibrand" style="${v.flyStyle}">
+<span style="position: relative; display: block; height: calc(34px * var(--bs)); width: calc(43px * var(--bs))"><img src="img/simbolo-dourado.svg" alt="" class="ibg" style="position: absolute; left: 0; top: 0; height: 100%; width: auto" /><img src="img/simbolo-escuro.svg" alt="" class="ibd" style="position: absolute; left: 0; top: 0; height: 100%; width: auto; opacity: 0" /></span>
+<span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Cinzel', serif; font-size: calc(var(--nf) * var(--bs)); font-weight: 500; letter-spacing: calc(.5px * var(--bs)); white-space: nowrap">Dra. Candida Tannus</span><span class="hide-m" style="margin-top: calc(5px * var(--bs)); font-size: calc(10px * var(--bs)); letter-spacing: calc(2.4px * var(--bs)); text-transform: uppercase; font-weight: 600; opacity: .8; white-space: nowrap">Harmonização facial | Odontologia</span></span>
+</div>
+</div>
+<button type="button" onClick="${v.skipIntro}" class="iskip" style="position: absolute; z-index: 4; bottom: 22px; left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; border: 1px solid rgba(217,183,126,.35); color: #D9B77E; font: 600 12px Manrope, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer">Pular abertura</button>
 </div>
 ` : null}
 
@@ -309,7 +330,7 @@ ${(ln.words||[]).map((w) => html`<span class="${w.cls}" style="display: inline-b
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(221,208,189,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(42,31,26,.1)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2A1F1A; min-height: 44px">
+<a href="#topo" id="navbrand" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2A1F1A; min-height: 44px">
 <img src="img/simbolo-escuro.svg" alt="" style="height: 34px; width: auto; display: block" />
 <span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Cinzel', serif; font-size: clamp(15px, 4vw, 19px); font-weight: 500; letter-spacing: .5px">Dra. Candida Tannus</span><span class="hide-m" style="margin-top: 5px; font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 600; color: #3A2C24">Harmonização facial | Odontologia</span></span>
 </a>

@@ -74,8 +74,7 @@ class Component extends DCLogic {
     this._timers.push(setTimeout(() => this.setState({ intro: 2 }), 1350));
   }
   componentDidMount() {
-    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || this.props.intro === false) this.setState({ intro: 2 }); else this._timers.push(setTimeout(() => this.endIntro(), 8900));
+    if (this.props.intro === false) this.setState({ intro: 2 }); else this._timers.push(setTimeout(() => this.endIntro(), 8900));
     this._t = setInterval(() => { if (this.state.auto) this.setState({ spot: (this.state.spot + 1) % 5 }); }, 2600);
   }
   componentWillUnmount() { clearInterval(this._t); if (this._raf) cancelAnimationFrame(this._raf); this._anims.forEach(cancelAnimationFrame); this._timers.forEach(clearTimeout); if (this._hraf) cancelAnimationFrame(this._hraf); }

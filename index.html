@@ -160,7 +160,10 @@ class Component extends DCLogic {
     const procIdx = [0, 1, 2, 3, 4].filter((i) => isW(i) || C.some((c) => c.proc === i && has(c.id)));
     const plan = procIdx.map((i) => ({ name: P[i].name, tag: P[i].tag, icon: P[i].icon }));
     const planNames = plan.map((r) => r.name).join(', ');
-    const waText = plan.length ? 'Olá, Dra. Candida! Montei meu plano no site e tenho interesse em: ' + planNames + '. Gostaria de agendar uma avaliação.' : 'Olá, Dra. Candida! Gostaria de agendar uma avaliação.';
+    const WA_NUM = String(this.props.whatsapp ?? '').replace(/\D/g, ''), WA_MSG = 'https://wa.me/message/PP2EIT4NXBXOI1';
+    const waUrl = (t) => WA_NUM ? 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t) : WA_MSG;
+    const waText = plan.length ? 'Olá, Dra. Candida! Vim pelo site e tenho interesse em: ' + planNames + '. Gostaria de agendar uma avaliação.' : 'Olá, Dra. Candida! Vim pelo site e gostaria de agendar uma avaliação.';
+    const waProcText = plan.length ? waText : 'Olá, Dra. Candida! Vim pelo site e tenho interesse em ' + P[s.sel].name + '. Gostaria de agendar uma avaliação.';
     const z = isTox
       ? { skin: 0, fore: (Math.max(tx[0], tx[1]) * 0.7).toFixed(2), crow: (Math.max(tx[2], tx[3]) * 0.7).toFixed(2), nose: 0, fold: 0, lips: 0 }
       : { skin: has('skin') ? 0.55 : 0, fore: has('fore') ? 1 : 0, crow: has('crow') ? 1 : 0, nose: has('nose') ? 1 : 0, fold: has('fold') ? 1 : 0, lips: has('lips') ? 1 : 0 };
@@ -173,7 +176,7 @@ class Component extends DCLogic {
     const hyd = Math.round(s.hyd);
     const ext = {
       concerns, plan, planNames, hasPlan: plan.length > 0, noPlan: plan.length === 0,
-      waLink: 'https://wa.me/?text=' + encodeURIComponent(waText),
+      waLink: waUrl(waText), waProcLink: waUrl(waProcText),
       z, w, toxPts, toxPct, planMode: !isTox, toxMode: isTox,
       toxMsg: tDone === 0 ? 'Comece pelo ponto da testa.' : tDone < 4 ? 'Ótimo. Faltam ' + (4 - tDone) + (4 - tDone === 1 ? ' ponto.' : ' pontos.') : 'Expressão leve e descansada, sem perder a naturalidade.',
       toxAll: () => TP.forEach((t, i) => this._timers.push(setTimeout(() => this.applyTox(i), i * 300))),
@@ -569,7 +572,7 @@ ${c.isSkin ? html`
 </div>
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <button type="button" onClick="${v.curWant}" style="${v.curWantStyle}">${v.curWantText}</button>
-<a class="btn goldbtn" href="${v.waLink}" target="_blank" rel="noopener" style="color: #2A1F1A; text-decoration: none; font-weight: 700; font-size: 15px; min-height: 52px; padding: 0 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>${v.waLabel}</a>
+<a class="btn goldbtn" href="${v.waProcLink}" target="_blank" rel="noopener" style="color: #2A1F1A; text-decoration: none; font-weight: 700; font-size: 15px; min-height: 52px; padding: 0 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>${v.waLabel}</a>
 </div>
 ${v.hasPlan ? html`<p class="pop" style="margin: 14px 0 0; font-size: 13px; color: #6B5A4E">Seu plano: <strong style="color: #2A1F1A">${v.planNames}</strong></p>` : null}
 </div>

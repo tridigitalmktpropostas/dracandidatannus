@@ -26,7 +26,8 @@
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.range{width:100%;accent-color:#B08D57;height:44px}.ring{--r:340px}.mcta{display:none}#prog{transform:scaleX(0)}
 @keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes par{from{transform:translateY(80px)}to{transform:translateY(-80px)}}@keyframes hz{to{transform:scale(1.1) translateY(50px);opacity:.55}}@keyframes ht{to{transform:translateY(-70px);opacity:0}}@keyframes prg{to{transform:scaleX(1)}}
 @supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 25%}.grow{animation:grow linear both;animation-timeline:view();animation-range:entry 30% cover 45%}.par{animation:par linear both;animation-timeline:view()}.hz{animation:hz linear both;animation-timeline:scroll();animation-range:0 800px}.ht{animation:ht linear both;animation-timeline:scroll();animation-range:150px 700px}#prog{animation:prg linear both;animation-timeline:scroll()}.draw{animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}
-@media (max-width:760px){.hide-m{display:none!important}.hero{flex-direction:column!important;min-height:0!important;padding:0 0 56px!important}.phw{position:relative!important;width:100%!important;height:auto!important;max-width:none!important;right:auto!important;bottom:auto!important;order:-1}.ph{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 62%,transparent 98%)}.htxt{margin-top:-70px!important;padding:0 22px!important}.hmax{max-width:none!important}.ring{--r:230px}.mcta{display:flex}.footpad{padding-bottom:120px!important}.hz,.ht{animation:none!important}}
+@media (max-width:760px){.hide-m{display:none!important}.hero{display:block!important;min-height:0!important;padding:0 0 40px!important}.phw{position:absolute!important;top:0!important;bottom:auto!important;right:-30%!important;height:560px!important;width:auto!important;max-width:none!important}.ph{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,#000 56%,transparent 90%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,#000 56%,transparent 90%);mask-composite:intersect}.htxt{margin-top:0!important;padding:26px 20px 0!important}.hmax{max-width:none!important}.heye{font-size:10px!important;letter-spacing:2px!important;max-width:200px;margin-bottom:14px!important}.hh1{font-size:36px!important;max-width:56%;letter-spacing:-1px!important}.hgap{display:block!important}.hlbl{display:none!important}.mface{max-width:270px!important;margin:0 auto}.simrow{gap:16px!important}.simleft{display:contents!important}.simleft>*{flex:1 1 100%;order:0}.simleft>.simpanel,.simleft>button,.simleft>p:last-child{order:2}.simpanel{margin-top:4px!important}.simcol{order:1;margin:10px 0}.offcard{padding:24px 20px!important}.offcard>div{font-size:44px!important}.skinc{max-width:210px!important;order:1;margin:6px auto!important}.skinrow{gap:14px!important}.skintext{display:contents!important}.skintext>*{flex:1 1 100%;order:0}.skintext>.skinbtns{order:2;margin-top:8px!important;justify-content:center}.skintext>button{order:3}.ring{--r:230px}.mcta{display:flex}.footpad{padding-bottom:120px!important}.hz,.ht{animation:none!important}}
+@media (max-width:760px){@supports (animation-timeline:scroll()){@keyframes mIn{from{opacity:0;transform:translateY(140%);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}.mcta{animation:mIn linear both;animation-timeline:scroll();animation-range:420px 620px}}}
 </style>
 <script src="js/preact-htm.js"></script>
 </head>
@@ -279,8 +280,8 @@ Component.prototype.render = function () {
 <div class="hz" style="position: absolute; inset: 0; transform-origin: 50% 100%">
 <div style="position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform: rotateX(${v.rx}deg) rotateY(${v.ry}deg)">
 <img class="ph" src="img/dra-candida-tannus.jpg" alt="Dra. Candida Tannus" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" />
-<div aria-hidden="true" style="position: absolute; left: 13%; right: 9%; top: 4%; bottom: 0; border: 1px solid #B8925A; border-bottom: 0; border-radius: 999px 999px 0 0; mix-blend-mode: multiply; opacity: .75; pointer-events: none"></div>
-<div aria-hidden="true" style="position: absolute; left: 9%; right: 5%; top: 1%; bottom: 0; border: 1px solid #B8925A; border-bottom: 0; border-radius: 999px 999px 0 0; mix-blend-mode: multiply; opacity: .3; pointer-events: none"></div>
+<div aria-hidden="true" class="hide-m" style="position: absolute; left: 13%; right: 9%; top: 4%; bottom: 0; border: 1px solid #B8925A; border-bottom: 0; border-radius: 999px 999px 0 0; mix-blend-mode: multiply; opacity: .75; pointer-events: none"></div>
+<div aria-hidden="true" class="hide-m" style="position: absolute; left: 9%; right: 5%; top: 1%; bottom: 0; border: 1px solid #B8925A; border-bottom: 0; border-radius: 999px 999px 0 0; mix-blend-mode: multiply; opacity: .3; pointer-events: none"></div>
 ${(v.spots||[]).map((h) => html`
 <a href="#procedimentos" onClick="${h.pick}" aria-label="${h.label}" style="position: absolute; left: ${h.x}%; top: ${h.y}%; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; text-decoration: none; z-index: 3">
 ${h.active ? html`
@@ -288,7 +289,7 @@ ${h.active ? html`
 ` : null}
 <span aria-hidden="true" style="position: relative; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(243,227,192,.85); display: grid; place-items: center; transition: transform .4s; transform: scale(${h.scale})"><span style="width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6E2, #E9D3A3 50%, #B8925A)"></span></span>
 ${h.active ? html`
-<span class="pop" style="position: absolute; ${h.lpos}; top: 50%; margin-top: -17px; white-space: nowrap; background: rgba(251,247,241,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(184,146,90,.55); color: #2A1F1A; font-size: 12px; font-weight: 600; letter-spacing: .2px; padding: 8px 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 10px 24px -14px rgba(42,31,26,.5)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6A3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${h.icon}"></path></svg>${h.label}</span>
+<span class="pop hlbl" style="position: absolute; ${h.lpos}; top: 50%; margin-top: -17px; white-space: nowrap; background: rgba(251,247,241,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(184,146,90,.55); color: #2A1F1A; font-size: 12px; font-weight: 600; letter-spacing: .2px; padding: 8px 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 10px 24px -14px rgba(42,31,26,.5)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6A3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${h.icon}"></path></svg>${h.label}</span>
 ` : null}
 </a>
 `)}
@@ -305,8 +306,9 @@ ${h.active ? html`
 
 <div class="htxt ht" style="position: relative; z-index: 4; width: 100%; max-width: 1240px; margin: 0 auto; padding: 60px 28px">
 <div class="hmax" style="max-width: min(560px, 50%)">
-<p class="up" style="margin: 0 0 20px; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: 700; color: #2A1F1A"><span aria-hidden="true" style="width: 28px; height: 1px; background: #2A1F1A"></span>Harmonização facial · [SUA CIDADE]</p>
-<h1 class="up d1" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(46px, 6.6vw, 98px); line-height: .96; letter-spacing: -1.5px">Sua beleza,<br /><em class="shine" style="font-weight: 500">realçada</em><br />com naturalidade.</h1>
+<p class="up heye" style="margin: 0 0 20px; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: 700; color: #2A1F1A"><span aria-hidden="true" style="width: 28px; height: 1px; background: #2A1F1A"></span>Harmonização facial · [SUA CIDADE]</p>
+<h1 class="up d1 hh1" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(46px, 6.6vw, 98px); line-height: .96; letter-spacing: -1.5px">Sua beleza,<br /><em class="shine" style="font-weight: 500">realçada</em><br />com naturalidade.</h1>
+<div aria-hidden="true" class="hgap" style="display: none; height: 268px"></div>
 <p class="up d2" style="margin: 24px 0 0; max-width: 470px; font-size: 17px; line-height: 1.65; color: #3A2C24">Harmonização facial planejada a partir da proporção do <em>seu</em> rosto — leve, segura e sem aquele aspecto artificial.</p>
 <div class="up d3" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn" href="#oferta" style="background: #2A1F1A; color: #F3E3C0; border: 1px solid #B8925A; text-decoration: none; font-weight: 700; font-size: 16px; padding: 0 28px; min-height: 56px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">Quero minha avaliação
@@ -334,7 +336,7 @@ ${(v.loop||[]).map((m) => html`
 <div class="rv" style="flex: 1 1 460px; min-width: 0">
 <p class="eye" style="margin: 0 0 14px">Nossa filosofia</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04">Harmonização não é mudar quem você é. É <em class="goldtxt">revelar</em> o seu melhor.</h2>
-<p style="margin: 20px 0 0; max-width: 460px; font-size: 16px; line-height: 1.7; color: #5A4A40">Se você tem medo de ficar artificial, saiba: esse também é o nosso maior cuidado. Cada detalhe é pensado para equilibrar, não transformar. Teste ao lado.</p>
+<p style="margin: 20px 0 0; max-width: 460px; font-size: 16px; line-height: 1.7; color: #5A4A40">Se você tem medo de ficar artificial, saiba: esse também é o nosso maior cuidado. Cada detalhe é pensado para equilibrar, não transformar. Faça o teste.</p>
 </div>
 
 <div class="rv" style="flex: 1 1 400px; min-width: 0; max-width: 520px">
@@ -504,7 +506,7 @@ ${v.hasPlan ? html`<p class="pop" style="margin: 14px 0 0; font-size: 13px; colo
 </div>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; justify-content: center">
 
-<div class="rv" style="flex: 0 1 440px; min-width: 0; width: 100%">
+<div class="rv mface" style="flex: 0 1 440px; min-width: 0; width: 100%">
 <div style="position: relative; aspect-ratio: 4 / 5; perspective: 1000px">
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 47%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); transform-style: preserve-3d">
 <div class="orb" style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(217,183,126,.35)"><span style="position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #E9D3A3"></span></div>
@@ -634,13 +636,13 @@ ${v.toxMode ? html`
 
 <section id="resultados" style="background: #EFE4D6; padding: clamp(80px, 10vw, 130px) 22px; position: relative; overflow: hidden">
 <div aria-hidden="true" class="par" style="position: absolute; left: -120px; top: 60px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(184,146,90,.35)"></div>
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center; position: relative">
-<div class="rv" style="flex: 1 1 360px; min-width: 0">
+<div class="simrow" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center; position: relative">
+<div class="rv simleft" style="flex: 1 1 360px; min-width: 0">
 <p class="eye" style="margin: 0 0 12px">Experimente</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.02">Faça você mesma a <em class="goldtxt">harmonização</em></h2>
 <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #5A4A40; max-width: 440px">Escolha um caso real da Dra. Candida, toque nos pontos dourados como se estivesse aplicando e veja o resultado aparecer.</p>
 
-<div style="margin-top: 30px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.45); border-radius: 24px; padding: 22px 22px 20px">
+<div class="simpanel" style="margin-top: 30px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.45); border-radius: 24px; padding: 22px 22px 20px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
 <span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">${v.cs.pname}</span>
 <span style="font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1; color: #2A1F1A">${v.pct}%</span>
@@ -666,7 +668,7 @@ ${v.toxMode ? html`
 <p style="margin: 14px 0 0; font-size: 12px; color: #6B5A4E">Resultado real de paciente, divulgado com autorização. Os resultados variam de pessoa para pessoa.</p>
 </div>
 
-<div class="rv" style="flex: 1 1 520px; min-width: 0">
+<div class="rv simcol" style="flex: 1 1 520px; min-width: 0">
 <div class="chips" role="tablist" aria-label="Casos reais" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -22px 16px; padding: 4px 22px">
 ${(v.cases||[]).map((k) => html`
 <button type="button" role="tab" aria-selected="${k.sel}" onClick="${k.pick}" style="${k.style}"><img src="${k.thumb}" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; border: 1px solid rgba(184,146,90,.6)" />${k.label}</button>
@@ -697,8 +699,8 @@ ${t.done ? html`
 
 
 <section style="background: #EFE4D6; padding: 0 22px clamp(80px, 10vw, 130px)">
-<div class="rv" style="max-width: 1240px; margin: 0 auto; border-radius: 36px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.4); padding: clamp(26px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 36px 60px; align-items: center">
-<div style="flex: 0 1 340px; min-width: 0; width: 100%; max-width: 340px; margin: 0 auto; position: relative; aspect-ratio: 1">
+<div class="rv skinrow" style="max-width: 1240px; margin: 0 auto; border-radius: 36px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.4); padding: clamp(26px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 36px 60px; align-items: center">
+<div class="skinc" style="flex: 0 1 340px; min-width: 0; width: 100%; max-width: 340px; margin: 0 auto; position: relative; aspect-ratio: 1">
 <div aria-hidden="true" style="position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(184,146,90,.45)"></div>
 <div role="img" aria-label="Amostra de pele ficando mais hidratada" style="position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #C4A285; box-shadow: inset 0 -30px 60px rgba(90,62,30,.35), 0 40px 70px -40px rgba(90,62,30,.7)">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 38% 32%, #F6DCC4, #E6BE9E 45%, #CDA07F 100%); opacity: ${v.hydO}; transition: opacity .2s"></div>
@@ -709,11 +711,11 @@ ${v.holding ? html`
 ` : null}
 </div>
 </div>
-<div style="flex: 1 1 380px; min-width: 0">
+<div class="skintext" style="flex: 1 1 380px; min-width: 0">
 <p class="eye" style="margin: 0 0 12px">Skinbooster</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04">Segure e sinta a pele <em class="goldtxt">ganhar viço</em></h2>
 <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #5A4A40; max-width: 460px">Mantenha o botão pressionado para hidratar a pele de dentro para fora e veja a textura ficar uniforme e luminosa.</p>
-<div style="margin-top: 26px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<div class="skinbtns" style="margin-top: 26px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
 <button type="button" onPointerDown="${v.holdOn}" onPointerUp="${v.holdOff}" onPointerLeave="${v.holdOff}" onPointerCancel="${v.holdOff}" onKeyDown="${v.holdKey}" onContextMenu="${v.noMenu}" class="goldbtn" style="position: relative; width: 112px; height: 112px; border-radius: 50%; border: 0; cursor: pointer; color: #2A1F1A; font: 700 13px Manrope, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; display: grid; place-items: center">
 <svg aria-hidden="true" viewBox="0 0 128 128" style="position: absolute; left: -8px; top: -8px; width: 128px; height: 128px; transform: rotate(-90deg)"><circle cx="64" cy="64" r="61" fill="none" stroke="rgba(42,31,26,.14)" stroke-width="3"></circle><circle cx="64" cy="64" r="61" fill="none" stroke="#2A1F1A" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${v.hydOff}"></circle></svg>
 <span style="display: grid; justify-items: center; gap: 4px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.2 3.8 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.5 8.8 6.3 12 2.5z"></path></svg>Segure</span>
@@ -761,7 +763,7 @@ ${v.holding ? html`
 <li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M20 6 9 17l-5-5"></path></svg>[BÔNUS: ex. valor da avaliação abatido no procedimento]</li>
 </ul>
 </div>
-<div style="flex: 1 1 300px; max-width: 400px; min-width: 0; position: relative; background: #2A1F1A; color: #F6F1EB; border-radius: 28px; padding: 32px; box-shadow: 0 40px 80px -40px rgba(42,31,26,.8)">
+<div class="offcard" style="flex: 1 1 300px; max-width: 400px; min-width: 0; position: relative; background: #2A1F1A; color: #F6F1EB; border-radius: 28px; padding: 32px; box-shadow: 0 40px 80px -40px rgba(42,31,26,.8)">
 <span style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #E6CDA0">Avaliação</span>
 <div style="margin-top: 8px; font-family: 'Cormorant Garamond', serif; font-size: 58px; line-height: 1">[R$ VALOR]</div>
 <p style="margin: 10px 0 24px; font-size: 14px; color: #D8CCC2">[ou "gratuita para as primeiras X pacientes"]</p>

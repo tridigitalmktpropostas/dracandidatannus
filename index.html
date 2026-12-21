@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dra. Candida Tannus · Harmonização Facial em Ilhéus</title>
-<meta name="description" content="Harmonização facial com naturalidade: preenchimento labial, toxina botulínica, bioestimulador, rinomodelação e skinbooster. Agende sua avaliação com a Dra. Candida Tannus.">
-<meta property="og:title" content="Dra. Candida Tannus · Harmonização Facial">
-<meta property="og:description" content="Sua beleza, realçada com naturalidade. Agende sua avaliação.">
-<meta property="og:image" content="img/dra-candida-tannus.jpg">
-<meta name="theme-color" content="#DDD0BD">
-<link rel="icon" href="img/simbolo-dourado.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <html lang="pt-BR">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Dra. Candida Tannus · Harmonização Facial em Ilhéus</title>
+    <meta name="description" content="Harmonização facial com naturalidade: preenchimento labial, toxina botulínica, bioestimulador, rinomodelação e skinbooster. Agende sua avaliação com a Dra. Candida Tannus.">
+    <meta property="og:title" content="Dra. Candida Tannus · Harmonização Facial">
+    <meta property="og:description" content="Sua beleza, realçada com naturalidade. Agende sua avaliação.">
+    <meta property="og:image" content="img/dra-candida-tannus.jpg">
+    <meta name="theme-color" content="#DDD0BD">
+    <link rel="icon" href="img/simbolo-dourado.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 *{-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#F6F1EB}a{color:#8A6A3B}a:hover{color:#2A1F1A}
@@ -32,15 +32,15 @@
 @media (max-width:760px){.hide-m{display:none!important}.hero{display:block!important;min-height:0!important;padding:0 0 40px!important}.phw{position:absolute!important;top:0!important;bottom:auto!important;right:-30%!important;height:560px!important;width:auto!important;max-width:none!important}.ph{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,#000 56%,transparent 90%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,#000 56%,transparent 90%);mask-composite:intersect}.htxt{margin-top:0!important;padding:26px 20px 0!important}.hmax{max-width:none!important}.heye{font-size:10px!important;letter-spacing:2px!important;max-width:200px;margin-bottom:14px!important}.hh1{font-size:36px!important;max-width:56%;letter-spacing:-1px!important}.hgap{display:block!important;height:52px!important}.hh1{margin-top:64px!important}.hbadges{display:grid!important;gap:9px;margin-top:22px;max-width:56%}.hlbl{animation:none!important;top:auto!important;bottom:26px;margin-top:0!important;font-size:9.5px!important;padding:4px 8px!important;gap:4px!important;letter-spacing:0!important}.hlbl svg{display:none}.hl-c{left:50%!important;right:auto!important;transform:translateX(-50%)}.hl-r{left:auto!important;right:4px!important}.mface{max-width:270px!important;margin:0 auto}.simrow{gap:16px!important}.simleft{display:contents!important}.simleft>*{flex:1 1 100%;order:0}.simleft>.simpanel,.simleft>button,.simleft>p:last-child{order:2}.simpanel{margin-top:4px!important}.simcol{order:1;margin:10px 0}.offcard{padding:24px 20px!important}.offcard>div{font-size:44px!important}.skinc{max-width:210px!important;order:1;margin:6px auto!important}.skinrow{gap:14px!important}.skintext{display:contents!important}.skintext>*{flex:1 1 100%;order:0}.skintext>.skinbtns{order:2;margin-top:8px!important;justify-content:center}.skintext>button{order:3}.ring{--r:230px}.mcta{display:flex}.footpad{padding-bottom:120px!important}.hz,.ht{animation:none!important}}
 @media (max-width:760px){@supports (animation-timeline:scroll()){@keyframes mIn{from{opacity:0;transform:translateY(140%);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}.mcta{animation:mIn linear both;animation-timeline:scroll();animation-range:420px 620px}}}
 </style>
-<script src="js/preact-htm.js"></script>
-</head>
-<body>
-<div id="app"></div>
-<script>
-(function () {
-var html = htmPreact.html, render = htmPreact.render;
-var DCLogic = htmPreact.Component;
-class Component extends DCLogic {
+    <script src="js/preact-htm.js"></script>
+    </head>
+    <body>
+    <div id="app"></div>
+    <script>
+    (function () {
+    var html = htmPreact.html, render = htmPreact.render;
+    var DCLogic = htmPreact.Component;
+    class Component extends DCLogic {
   constructor(p) { super(p); this.state = { sel: 0, spot: 0, auto: true, open: 0, rx: 0, ry: 0, ks: [0, 0, 0, 0], gk: 0, peek: false, intro: 0, tab: 'plan', cons: [], tox: [0, 0, 0, 0], hyd: 0, holding: false, vol: 45, tilt: { i: -1 }, pexp: -1, cs: 0, ri: 0, drag: 0, dragging: false, flip: -1, amt: [0, 0, 0, 0, 0], wants: [] }; this._anims = []; this._timers = []; }
   tween(dur, fn, done) {
     const t0 = performance.now();
@@ -271,9 +271,9 @@ class Component extends DCLogic {
     };
   }
 }
-Component.prototype.render = function () {
-  var v = this.renderVals();
-  return html`
+    Component.prototype.render = function () {
+      var v = this.renderVals();
+      return html`
 <div class="${v.rootCls}" style="font-family: 'Manrope', system-ui, sans-serif; color: #2A1F1A; background: #F6F1EB; overflow-x: clip">
 ${v.introOn ? html`
 <div class="${v.introCls}" onClick="${v.skipIntro}" style="position: fixed; inset: 0; z-index: 200; overflow: hidden; color: #F6F1EB; cursor: pointer">
@@ -341,6 +341,7 @@ ${(ln.words||[]).map((w) => html`<span class="${w.cls} iwd" style="display: inli
 <a href="#procedimentos" style="color: #2A1F1A; text-decoration: none">Procedimentos</a>
 <a href="#mapa" style="color: #2A1F1A; text-decoration: none">Mapa facial</a>
 <a href="#resultados" style="color: #2A1F1A; text-decoration: none">Simulador</a>
+<a href="resultados/" style="color: #2A1F1A; text-decoration: none">Resultados</a>
 <a href="#doutora" style="color: #2A1F1A; text-decoration: none">A doutora</a>
 <a href="#duvidas" style="color: #2A1F1A; text-decoration: none">Dúvidas</a>
 </nav>
@@ -745,6 +746,7 @@ ${v.toxMode ? html`
 </div>
 <button type="button" onClick="${v.csWant}" style="${v.csWantStyle}">${v.csWantText}</button>
 <p style="margin: 14px 0 0; font-size: 12px; color: #6B5A4E">Resultado real de paciente, divulgado com autorização. Os resultados variam de pessoa para pessoa.</p>
+<a class="btn" href="resultados/" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 8px; border-radius: 999px; background: #2A1F1A; color: #F3E3C0; text-decoration: none; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="display: flex"><img src="img/casos/c15-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A" /><img src="img/casos/c18-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /><img src="img/casos/c22-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /></span>Ver galeria com 31 casos reais<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 
 <div class="rv simcol" style="flex: 1 1 520px; min-width: 0">
@@ -886,9 +888,10 @@ ${f.open ? html`
 
 </div>
 `;
-};
-render(html`<${Component} />`, document.getElementById('app'));
-})();
-</script>
-</body>
-</html>
+    };
+    render(html`<${Component} />`, document.getElementById('app'));
+    })();
+    </script>
+    </body>
+    </html>
+    

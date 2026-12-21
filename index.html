@@ -58,9 +58,11 @@
     if (hyd < 100) this._hraf = requestAnimationFrame(() => this.hydLoop());
   }
   applyPt(i) {
-    if (this.state.ks[i] > 0) return;
-    this.tween(750, (e) => { const ks = this.state.ks.slice(); ks[i] = Math.max(e, 0.001); this.setState({ ks }); }, () => {
-      if (this.state.ks.slice(0, this._n || 4).every((k) => k >= 1) && !this.state.gk) this._timers.push(setTimeout(() => this.tween(1100, (e) => this.setState({ gk: e })), 250));
+    if ((this._ks || [])[i] > 0) return;
+    this._ks = this._ks || [0, 0, 0, 0];
+    this.tween(750, (e) => { this._ks[i] = Math.max(e, 0.001); this.setState({ ks: this._ks.slice() }); }, () => {
+      this._ks[i] = 1; this.setState({ ks: this._ks.slice() });
+      if (this._ks.slice(0, this._n || 4).every((k) => k >= 1) && !this._gk) { this._gk = true; this._timers.push(setTimeout(() => this.tween(1100, (e) => this.setState({ gk: e })), 250)); }
     });
   }
   endIntro() {
@@ -223,11 +225,11 @@
       plHead: head.toFixed(1), plX: (head - 66).toFixed(1), liqX: (70 + 192 * p).toFixed(1), liqW: (192 * (1 - p)).toFixed(1),
       cs: { ...CS, altB: CS.pname + ': antes', altA: CS.pname + ': depois' },
       cases: CASES.map((c, i) => ({ label: c.label, thumb: c.a, sel: i === s.cs ? 'true' : 'false', style: 'flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;font:700 13px Manrope,sans-serif;cursor:pointer;transition:all .3s;' + (i === s.cs ? 'background:#2A1F1A;color:#F3E3C0;border:1px solid #2A1F1A' : 'background:#FBF7F1;color:#2A1F1A;border:1px solid rgba(184,146,90,.45)'),
-        pick: () => { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; this.setState({ cs: i, ks: [0, 0, 0, 0], gk: 0 }); } })),
+        pick: () => { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; this._ks = [0, 0, 0, 0]; this._gk = false; this.setState({ cs: i, ks: [0, 0, 0, 0], gk: 0 }); } })),
       csWant: () => togW(CS.proc), csWantText: isW(CS.proc) ? CS.pname + ' está no seu plano · remover' : 'Quero esse resultado: adicionar ao plano',
       csWantStyle: 'margin-top: 16px; width: 100%; min-height: 50px; border-radius: 999px; font: 700 14px Manrope, sans-serif; cursor: pointer; ' + (isW(CS.proc) ? 'background: transparent; color: #2A1F1A; border: 1px solid #B8925A' : 'background: #2A1F1A; color: #F3E3C0; border: 1px solid #2A1F1A'),
       applyAll: () => PT.forEach((t, i) => this._timers.push(setTimeout(() => this.applyPt(i), i * 280))),
-      reset: () => { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; this.setState({ ks: [0, 0, 0, 0], gk: 0 }); },
+      reset: () => { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; this._ks = [0, 0, 0, 0]; this._gk = false; this.setState({ ks: [0, 0, 0, 0], gk: 0 }); },
       peekOn: () => this.setState({ peek: true }),
       peekOff: () => this.setState({ peek: false }),
       accent:

@@ -40,16 +40,18 @@
     class Component extends DCLogic {
   constructor(p) { super(p); this.state = { f: 'all', open: -1, ks: [0, 0, 0, 0], gk: 0, peek: false, mode: 'sim', cmp: 50 }; this._anims = []; this._timers = []; }
   componentWillUnmount() { this.stop(); }
-  stop() { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; }
+  stop() { this._ks = [0, 0, 0, 0]; this._gk = false; this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; }
   tween(dur, fn, done) {
     const t0 = performance.now();
     const step = (now) => { const t = Math.min(1, (now - t0) / dur); fn(1 - Math.pow(1 - t, 3)); if (t < 1) this._anims.push(requestAnimationFrame(step)); else if (done) done(); };
     this._anims.push(requestAnimationFrame(step));
   }
   applyPt(i) {
-    if (this.state.ks[i] > 0) return;
-    this.tween(750, (e) => { const ks = this.state.ks.slice(); ks[i] = Math.max(e, 0.001); this.setState({ ks }); }, () => {
-      if (this.state.ks.slice(0, this._n || 3).every((k) => k >= 1) && !this.state.gk) this._timers.push(setTimeout(() => this.tween(1100, (e) => this.setState({ gk: e })), 250));
+    if ((this._ks || [])[i] > 0) return;
+    this._ks = this._ks || [0, 0, 0, 0];
+    this.tween(750, (e) => { this._ks[i] = Math.max(e, 0.001); this.setState({ ks: this._ks.slice() }); }, () => {
+      this._ks[i] = 1; this.setState({ ks: this._ks.slice() });
+      if (this._ks.slice(0, this._n || 3).every((k) => k >= 1) && !this._gk) { this._gk = true; this._timers.push(setTimeout(() => this.tween(1100, (e) => this.setState({ gk: e })), 250)); }
     });
   }
   show(i) { this.stop(); this.setState({ open: i, ks: [0, 0, 0, 0], gk: 0, peek: false, cmp: 50 }); }

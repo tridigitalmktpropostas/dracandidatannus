@@ -2,7 +2,7 @@
     <html lang="pt-BR">
     <head>
     <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CrRwQqxTFIxwQjGP8pEIIEcbH+7PpGWMl4kAVWNkFwE=' 'sha256-FBjR65ri5sHbqCVVZoDic/T/hKimemgejI8RaPIWbwM=' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CrRwQqxTFIxwQjGP8pEIIEcbH+7PpGWMl4kAVWNkFwE=' 'sha256-3q9dLzqIzLKDYx+QW32/0w+UkTRIONwLgwfdagQ+owI=' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Dra. Candida Tannus · Harmonização Facial em Ilhéus</title>
@@ -121,7 +121,10 @@
       { name: 'Skinbooster', short: 'Viço', icon: I.drop, tag: 'Hidratação profunda e brilho', desc: 'Hidratação profunda que deixa a pele com viço, textura uniforme e aquele brilho saudável.', ideal: 'Pele opaca, desidratada ou sem viço', x: 62.5, y: 33 }
     ];
     const go = (i) => { let d = ((i - s.sel) % 5 + 5) % 5; if (d > 2) d -= 5; this.setState({ sel: i, spot: i, auto: false, ri: s.ri + d, flip: -1 }); };
-    const W = s.wants, isW = (i) => W.indexOf(i) >= 0;
+    const W = [], isW = (i) => false;
+    const WA_NUM = String(this.props.whatsapp ?? '').replace(/\D/g, ''), WA_MSG = 'https://wa.me/message/PP2EIT4NXBXOI1';
+    const waUrl = (t) => WA_NUM ? 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t) : WA_MSG;
+    const waFor = (name) => waUrl('Olá, Dra. Candida! Vim pelo site e tenho interesse em ' + name + '. Gostaria de agendar uma avaliação.');
     const togW = (i) => this.setState({ wants: isW(i) ? W.filter((x) => x !== i) : W.concat(i) });
     const wOn = 'min-height:44px;padding:0 16px;border-radius:999px;font:700 13px Manrope,sans-serif;cursor:pointer;background:transparent;color:#2A1F1A;border:1px solid #B8925A';
     const wOff = 'min-height:44px;padding:0 16px;border-radius:999px;font:700 13px Manrope,sans-serif;cursor:pointer;background:#2A1F1A;color:#F3E3C0;border:1px solid #2A1F1A';
@@ -137,7 +140,7 @@
       const t = s.amt[i] / 100, fl = s.flip === i;
       return { ...p, num: '0' + (i + 1), rot: i * 72, op: d === 0 ? 1 : d === 1 ? 0.5 : 0.18, pressed: i === s.sel ? 'true' : 'false', tabStyle: i === s.sel ? on : off, pick: () => go(i),
         wanted: isW(i), flipDeg: fl ? 180 : 0, tabFront: d === 0 && !fl ? '0' : '-1', tabBack: fl ? '0' : '-1',
-        open: () => openSim(i), close: () => this.setState({ flip: -1 }), want: () => togW(i),
+        open: () => openSim(i), close: () => this.setState({ flip: -1 }), want: () => togW(i), wa: waFor(p.name),
         wantText: isW(i) ? 'No meu plano · remover' : 'Adicionar ao meu plano', wantStyle: isW(i) ? wOn : wOff,
         hasPhoto: !!p.pa, noPhoto: !p.pa, clipR: 100 - s.amt[i], altB: p.name + ': antes (caso real)', altA: p.name + ': depois (caso real)',
         gid: 'sg' + i, simLabel: 'Simulação: ' + p.name, isLips: i === 0, isTox: i === 1, isBio: i === 2, isNose: i === 3, isSkin: i === 4,
@@ -186,10 +189,8 @@
     const procIdx = [0, 1, 2, 3, 4].filter((i) => isW(i) || C.some((c) => c.proc === i && has(c.id)));
     const plan = procIdx.map((i) => ({ name: P[i].name, tag: P[i].tag, icon: P[i].icon }));
     const planNames = plan.map((r) => r.name).join(', ');
-    const WA_NUM = String(this.props.whatsapp ?? '').replace(/\D/g, ''), WA_MSG = 'https://wa.me/message/PP2EIT4NXBXOI1';
-    const waUrl = (t) => WA_NUM ? 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t) : WA_MSG;
     const waText = plan.length ? 'Olá, Dra. Candida! Vim pelo site e tenho interesse em: ' + planNames + '. Gostaria de agendar uma avaliação.' : 'Olá, Dra. Candida! Vim pelo site e gostaria de agendar uma avaliação.';
-    const waProcText = plan.length ? waText : 'Olá, Dra. Candida! Vim pelo site e tenho interesse em ' + P[s.sel].name + '. Gostaria de agendar uma avaliação.';
+    const waProcText = 'Olá, Dra. Candida! Vim pelo site e tenho interesse em ' + P[s.sel].name + '. Gostaria de agendar uma avaliação.';
     const z = isTox
       ? { skin: 0, fore: (Math.max(tx[0], tx[1]) * 0.7).toFixed(2), crow: (Math.max(tx[2], tx[3]) * 0.7).toFixed(2), nose: 0, fold: 0, lips: 0 }
       : { skin: has('skin') ? 0.55 : 0, fore: has('fore') ? 1 : 0, crow: has('crow') ? 1 : 0, nose: has('nose') ? 1 : 0, fold: has('fold') ? 1 : 0, lips: has('lips') ? 1 : 0 };
@@ -250,7 +251,7 @@
       cs: { ...CS, altB: CS.pname + ': antes', altA: CS.pname + ': depois' },
       cases: CASES.map((c, i) => ({ label: c.label, thumb: c.a, sel: i === s.cs ? 'true' : 'false', style: 'flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;font:700 13px Manrope,sans-serif;cursor:pointer;transition:all .3s;' + (i === s.cs ? 'background:#2A1F1A;color:#F3E3C0;border:1px solid #2A1F1A' : 'background:#FBF7F1;color:#2A1F1A;border:1px solid rgba(184,146,90,.45)'),
         pick: () => { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; this._ks = [0, 0, 0, 0]; this._gk = false; this.setState({ cs: i, ks: [0, 0, 0, 0], gk: 0 }); } })),
-      csWant: () => togW(CS.proc), csWantText: isW(CS.proc) ? CS.pname + ' está no seu plano · remover' : 'Quero esse resultado: adicionar ao plano',
+      csWa: waUrl('Olá, Dra. Candida! Vim pelo site, vi o resultado de ' + CS.pname.toLowerCase() + ' no simulador e tenho interesse. Gostaria de agendar uma avaliação.'), csWaText: 'Quero esse resultado', csWant: () => togW(CS.proc), csWantText: isW(CS.proc) ? CS.pname + ' está no seu plano · remover' : 'Quero esse resultado: adicionar ao plano',
       csWantStyle: 'margin-top: 16px; width: 100%; min-height: 50px; border-radius: 999px; font: 700 14px Manrope, sans-serif; cursor: pointer; ' + (isW(CS.proc) ? 'background: transparent; color: #2A1F1A; border: 1px solid #B8925A' : 'background: #2A1F1A; color: #F3E3C0; border: 1px solid #2A1F1A'),
       applyAll: () => PT.forEach((t, i) => this._timers.push(setTimeout(() => this.applyPt(i), i * 280))),
       reset: () => { this._anims.forEach(cancelAnimationFrame); this._anims = []; this._timers.forEach(clearTimeout); this._timers = []; this._ks = [0, 0, 0, 0]; this._gk = false; this.setState({ ks: [0, 0, 0, 0], gk: 0 }); },
@@ -267,7 +268,7 @@
       spotNow: (() => { const h = spots[s.spot] || spots[0]; const ex = 29, ey = 76, gx = h.x - 3.2; return { ...h, ex, ey, pts: ex + ',' + ey + ' ' + ex + ',' + h.y + ' ' + gx.toFixed(2) + ',' + h.y }; })(),
       procs, spots, loop, faqs, cur: P[s.sel], ringRot: (-s.ri * 72 + s.drag).toFixed(2), ringTr: s.dragging ? 'none' : 'transform 1s cubic-bezier(.2,.7,.2,1)',
       curWant: () => togW(s.sel), curWantText: isW(s.sel) ? 'No meu plano · remover' : 'Adicionar ao meu plano', curWantStyle: (isW(s.sel) ? wOn : wOff).replace('min-height:44px', 'min-height:52px'),
-      waLabel: ext.plan.length ? 'Agendar com meu plano (' + ext.plan.length + ')' : 'Agendar pelo WhatsApp',
+      waLabel: 'Quero ' + P[s.sel].name,
       stopDrag: (e) => e.stopPropagation(),
       dragStart: (e) => { if (e.button) return; this._d = { x: e.clientX, y: e.clientY, id: e.pointerId, el: e.currentTarget, on: false }; },
       dragMove: (e) => {
@@ -457,7 +458,7 @@ ${h.active ? html`
 <button type="button" onClick="${v.reset}" style="background: transparent; cursor: pointer; font: 700 14px Manrope, sans-serif; min-height: 48px; padding: 0 22px; border-radius: 999px; color: #2A1F1A; border: 1px solid rgba(42,31,26,.25)">Recomeçar</button>
 </div>
 </div>
-<button type="button" onClick="${v.csWant}" style="${v.csWantStyle}">${v.csWantText}</button>
+<a class="btn" href="${v.csWa}" target="_blank" rel="noopener" style="margin-top: 16px; width: 100%; box-sizing: border-box; min-height: 52px; border-radius: 999px; font: 700 15px Manrope, sans-serif; background: #2A1F1A; color: #F3E3C0; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; text-align: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>${v.csWaText}</a>
 <p style="margin: 14px 0 0; font-size: 12px; color: #6B5A4E">Resultado real de paciente, divulgado com autorização. Os resultados variam de pessoa para pessoa.</p>
 <a class="btn" href="resultados/" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 8px; border-radius: 999px; background: #2A1F1A; color: #F3E3C0; text-decoration: none; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="display: flex"><img src="img/casos/c15-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A" /><img src="img/casos/c18-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /><img src="img/casos/c22-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /></span>Ver galeria com 31 casos reais<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
@@ -587,7 +588,7 @@ ${(v.procs||[]).map((c) => html`
 
 <div style="position: absolute; inset: 0; box-sizing: border-box; border-radius: 28px; padding: 24px; background: #2A1F1A; color: #F6F1EB; display: flex; flex-direction: column; justify-content: space-between; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(233,211,163,.4); box-shadow: 0 40px 60px -30px rgba(42,31,26,.7); overflow: hidden">
 <div aria-hidden="true" style="position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(230,205,160,.25)"></div>
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #E6CDA0">${c.num}</span>${c.wanted ? html`<span class="pop" style="font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2A1F1A; background: #E9D3A3; padding: 5px 10px; border-radius: 999px">No meu plano</span>` : null}</div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #E6CDA0">${c.num}</span></div>
 ${c.hasPhoto ? html`<div style="position: relative; height: 170px; margin: 6px -6px 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(233,211,163,.4)"><img src="${c.pa}" alt="${c.altA}" style="width: 100%; height: 100%; object-fit: cover; display: block" /><span style="position: absolute; left: 10px; bottom: 10px; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; color: #2A1F1A; background: rgba(243,227,192,.92); padding: 5px 10px; border-radius: 999px">Caso real</span></div>` : null}
 ${c.noPhoto ? html`<svg aria-hidden="true" width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#E6CDA0" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" style="align-self: center"><path d="${c.icon}"></path></svg>` : null}
 <div>
@@ -637,7 +638,7 @@ ${c.isSkin ? html`
 </div>
 <label style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #6B5A4E"><span>Arraste para aplicar</span><span>${c.pct}%</span></label>
 <input class="range" type="range" min="0" max="100" value="${c.amt}" onInput="${c.slide}" onChange="${c.slide}" onPointerDown="${v.stopDrag}" aria-label="${c.simLabel}" tabindex="${c.tabBack}" style="height: 36px; margin: -6px 0" />
-<button type="button" onClick="${c.want}" tabindex="${c.tabBack}" style="${c.wantStyle}">${c.wantText}</button>
+<a class="btn goldbtn" href="${c.wa}" target="_blank" rel="noopener" tabindex="${c.tabBack}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; font: 700 13px Manrope, sans-serif; color: #2A1F1A; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>Quero esse procedimento</a>
 </div>
 
 </div>
@@ -661,10 +662,8 @@ ${c.isSkin ? html`
 <div style="background: #F1E8DC; border-radius: 16px; padding: 16px 18px"><span style="display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">Orçamento</span><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5">Personalizado na avaliação, de acordo com o seu caso</span></div>
 </div>
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<button type="button" onClick="${v.curWant}" style="${v.curWantStyle}">${v.curWantText}</button>
 <a class="btn goldbtn" href="${v.waProcLink}" target="_blank" rel="noopener" style="color: #2A1F1A; text-decoration: none; font-weight: 700; font-size: 15px; min-height: 52px; padding: 0 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>${v.waLabel}</a>
 </div>
-${v.hasPlan ? html`<p class="pop" style="margin: 14px 0 0; font-size: 13px; color: #6B5A4E">Seu plano: <strong style="color: #2A1F1A">${v.planNames}</strong></p>` : null}
 </div>
 </section><section id="mapa" style="color: #F6F1EB; padding: clamp(80px, 10vw, 130px) 22px; position: relative; overflow: hidden; background-color: #2a1f1a">
 <div aria-hidden="true" class="par" style="position: absolute; right: -160px; top: -80px; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(217,183,126,.18)"></div>

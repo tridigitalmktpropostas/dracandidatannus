@@ -2,7 +2,7 @@
     <html lang="pt-BR">
     <head>
     <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CrRwQqxTFIxwQjGP8pEIIEcbH+7PpGWMl4kAVWNkFwE=' 'sha256-3q9dLzqIzLKDYx+QW32/0w+UkTRIONwLgwfdagQ+owI=' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CrRwQqxTFIxwQjGP8pEIIEcbH+7PpGWMl4kAVWNkFwE=' 'sha256-UnfqYjUm6ae9JaG8ui7GABvB+7mej73s4cRoSEXEpPQ=' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Dra. Candida Tannus · Harmonização Facial em Ilhéus</title>
@@ -122,7 +122,7 @@
     ];
     const go = (i) => { let d = ((i - s.sel) % 5 + 5) % 5; if (d > 2) d -= 5; this.setState({ sel: i, spot: i, auto: false, ri: s.ri + d, flip: -1 }); };
     const W = [], isW = (i) => false;
-    const WA_NUM = String(this.props.whatsapp ?? '').replace(/\D/g, ''), WA_MSG = 'https://wa.me/message/PP2EIT4NXBXOI1';
+    const WA_NUM = (String(this.props.whatsapp || '').replace(/\D/g, '') || '5573981137745'), WA_MSG = 'https://wa.me/message/PP2EIT4NXBXOI1';
     const waUrl = (t) => WA_NUM ? 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t) : WA_MSG;
     const waFor = (name) => waUrl('Olá, Dra. Candida! Vim pelo site e tenho interesse em ' + name + '. Gostaria de agendar uma avaliação.');
     const togW = (i) => this.setState({ wants: isW(i) ? W.filter((x) => x !== i) : W.concat(i) });

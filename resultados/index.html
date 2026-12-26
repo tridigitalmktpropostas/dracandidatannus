@@ -2,6 +2,8 @@
     <html lang="pt-BR">
     <head>
     <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CrRwQqxTFIxwQjGP8pEIIEcbH+7PpGWMl4kAVWNkFwE=' 'sha256-UHtVDo3mV5I5YzSI/UVK65B2r5Pa4bclC155Oo+pxC0=' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Resultados reais · Dra. Candida Tannus</title>
     <meta name="description" content="Galeria de resultados reais de harmonização facial da Dra. Candida Tannus: lábios, toxina botulínica e harmonização. Toque e aplique você mesma.">
@@ -12,6 +14,7 @@
     <link rel="icon" href="../img/simbolo-dourado.svg" type="image/svg+xml">
     <!-- Meta Pixel Code -->
     <script>
+    if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};

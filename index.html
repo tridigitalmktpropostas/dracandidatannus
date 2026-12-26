@@ -10,6 +10,27 @@
     <meta property="og:image" content="img/dra-candida-tannus.jpg">
     <meta name="theme-color" content="#DDD0BD">
     <link rel="icon" href="img/simbolo-dourado.svg" type="image/svg+xml">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2129761361005948');
+    fbq('track', 'PageView');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+      if (!a || !window.fbq) return;
+      fbq('track', 'Contact', { content_name: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80), content_category: location.pathname.indexOf('/resultados') >= 0 ? 'Galeria de resultados' : 'Landing page' });
+    }, true);
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2129761361005948&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -129,7 +150,7 @@
       { q: 'Dói?', a: 'Usamos anestésico tópico e técnicas que deixam o procedimento bem tolerável. A maioria das pacientes relata apenas um leve desconforto.' },
       { q: 'Quanto tempo dura o resultado?', a: '[Explique a duração média de cada procedimento, conforme os produtos que você utiliza.]' },
       { q: 'Posso voltar à rotina no mesmo dia?', a: '[Explique os cuidados pós-procedimento e o tempo de recuperação.]' },
-      { q: 'Quais formas de pagamento vocês aceitam?', a: '[Pix, cartão em até X vezes, etc.]' }
+      { q: 'Quais formas de pagamento vocês aceitam?', a: 'As formas de pagamento e as condições são apresentadas junto com o seu orçamento, na avaliação.' }
     ];
     const faqs = F.map((f, i) => ({ ...f, open: s.open === i, openStr: s.open === i ? 'true' : 'false', icon: s.open === i ? '–' : '+', toggle: () => this.setState({ open: s.open === i ? -1 : i }) }));
     const CASES = [
@@ -570,8 +591,7 @@ ${c.isSkin ? html`
 <p style="margin: 12px 0 20px; font-size: 16px; line-height: 1.7; color: #5A4A40">${v.cur.desc}</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
 <div style="background: #F1E8DC; border-radius: 16px; padding: 16px 18px"><span style="display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">Indicado para</span><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5">${v.cur.ideal}</span></div>
-<div style="background: #F1E8DC; border-radius: 16px; padding: 16px 18px"><span style="display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">Sessão</span><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5">[TEMPO DE PROCEDIMENTO]</span></div>
-<div style="background: #F1E8DC; border-radius: 16px; padding: 16px 18px"><span style="display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">Investimento</span><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5">A partir de [R$ VALOR]</span></div>
+<div style="background: #F1E8DC; border-radius: 16px; padding: 16px 18px"><span style="display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">Orçamento</span><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5">Personalizado na avaliação, de acordo com o seu caso</span></div>
 </div>
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <button type="button" onClick="${v.curWant}" style="${v.curWantStyle}">${v.curWantText}</button>
@@ -836,22 +856,22 @@ ${v.holding ? html`
 <div class="rv" style="position: relative; overflow: hidden; border-radius: 36px; background: #C9A083; padding: clamp(28px, 5vw, 72px); display: flex; flex-wrap: wrap; gap: 36px 48px; align-items: center">
 <div aria-hidden="true" class="flt" style="position: absolute; right: 8%; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.95), rgba(255,255,255,.3) 38%, rgba(255,255,255,.06) 70%); border: 1px solid rgba(255,255,255,.6)"></div>
 <div style="flex: 1 1 420px; min-width: 0; position: relative">
-<p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: 700; color: #2A1F1A">Vagas de [MÊS]</p>
+<p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: 700; color: #2A1F1A">Agende sua avaliação</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.8vw, 66px); line-height: 1.02">Comece pela sua <em>avaliação personalizada</em></h2>
 <ul style="margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 16px; color: #2A1F1A">
 <li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M20 6 9 17l-5-5"></path></svg>Análise das proporções do rosto e das suas queixas</li>
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M20 6 9 17l-5-5"></path></svg>Plano de tratamento por escrito, com valores</li>
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M20 6 9 17l-5-5"></path></svg>[BÔNUS: ex. valor da avaliação abatido no procedimento]</li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M20 6 9 17l-5-5"></path></svg>Plano de tratamento e orçamento personalizado para o seu caso</li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M20 6 9 17l-5-5"></path></svg>Todas as suas dúvidas respondidas antes de decidir</li>
 </ul>
 </div>
 <div class="offcard" style="flex: 1 1 300px; max-width: 400px; min-width: 0; position: relative; background: #2A1F1A; color: #F6F1EB; border-radius: 28px; padding: 32px; box-shadow: 0 40px 80px -40px rgba(42,31,26,.8)">
 <span style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #E6CDA0">Avaliação</span>
-<div style="margin-top: 8px; font-family: 'Cormorant Garamond', serif; font-size: 58px; line-height: 1">[R$ VALOR]</div>
-<p style="margin: 10px 0 24px; font-size: 14px; color: #D8CCC2">[ou "gratuita para as primeiras X pacientes"]</p>
+<div style="margin-top: 8px; font-family: 'Cormorant Garamond', serif; font-size: 44px; line-height: 1.02">Seu orçamento, <em style="color: #E6CDA0">sob medida</em></div>
+<p style="margin: 12px 0 24px; font-size: 14px; line-height: 1.6; color: #D8CCC2">Na avaliação, você recebe o orçamento personalizado para o seu caso.</p>
 ${v.hasPlan ? html`<p class="pop" style="margin: -8px 0 20px; font-size: 13px; line-height: 1.5; color: #E9D3A3; border-top: 1px solid rgba(233,211,163,.25); padding-top: 14px">Seu plano: ${v.planNames}</p>` : null}
 <a class="btn goldbtn" href="${v.waLink}" target="_blank" rel="noopener" style=" color: #2A1F1A; text-decoration: none; font-weight: 700; font-size: 16px; min-height: 56px; border-radius: 999px; display: flex; justify-content: center; align-items: center; gap: 10px">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>Agendar pelo WhatsApp</a>
-<p style="margin: 14px 0 0; font-size: 12px; color: #BFB2A6; text-align: center">Resposta em até [X horas] · [ENDEREÇO]</p>
+<p style="margin: 14px 0 0; font-size: 12px; color: #BFB2A6; text-align: center">Atendimento com hora marcada</p>
 </div>
 </div>
 </section>
@@ -884,7 +904,7 @@ ${f.open ? html`
 
 
 <div class="mcta" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; align-items: center; justify-content: space-between; gap: 12px; background: rgba(42,31,26,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #F6F1EB; border-radius: 22px; padding: 10px 10px 10px 18px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6)">
-<span style="font-size: 13px; line-height: 1.3"><strong style="display: block; font-size: 14px">Avaliação personalizada</strong><span style="color: #D8CCC2">Vagas de [MÊS]</span></span>
+<span style="font-size: 13px; line-height: 1.3"><strong style="display: block; font-size: 14px">Avaliação personalizada</strong><span style="color: #D8CCC2">Orçamento para o seu caso</span></span>
 <a class="goldbtn" href="${v.waLink}" target="_blank" rel="noopener" style="flex: 0 0 auto; color: #2A1F1A; text-decoration: none; font-weight: 700; font-size: 14px; min-height: 48px; padding: 0 18px; border-radius: 16px; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>Agendar</a>
 </div>
 

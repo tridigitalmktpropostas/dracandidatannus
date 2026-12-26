@@ -361,9 +361,9 @@ ${(ln.words||[]).map((w) => html`<span class="${w.cls} iwd" style="display: inli
 <span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Cinzel', serif; font-size: clamp(15px, 4vw, 19px); font-weight: 500; letter-spacing: .5px">Dra. Candida Tannus</span><span class="hide-m" style="margin-top: 5px; font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 600; color: #3A2C24">Harmonização facial | Odontologia</span></span>
 </a>
 <nav class="hide-m" style="display: flex; gap: 28px; font-size: 14px; font-weight: 600">
+<a href="#resultados" style="color: #2A1F1A; text-decoration: none">Simulador</a>
 <a href="#procedimentos" style="color: #2A1F1A; text-decoration: none">Procedimentos</a>
 <a href="#mapa" style="color: #2A1F1A; text-decoration: none">Mapa facial</a>
-<a href="#resultados" style="color: #2A1F1A; text-decoration: none">Simulador</a>
 <a href="resultados/" style="color: #2A1F1A; text-decoration: none">Resultados</a>
 <a href="#doutora" style="color: #2A1F1A; text-decoration: none">A doutora</a>
 <a href="#duvidas" style="color: #2A1F1A; text-decoration: none">Dúvidas</a>
@@ -422,6 +422,70 @@ ${h.active ? html`
 </div>
 </div>
 </section>
+
+
+<section id="resultados" style="background: #EFE4D6; padding: clamp(80px, 10vw, 130px) 22px; position: relative; overflow: hidden">
+<div aria-hidden="true" class="par" style="position: absolute; left: -120px; top: 60px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(184,146,90,.35)"></div>
+<div class="simrow" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center; position: relative">
+<div class="rv simleft" style="flex: 1 1 360px; min-width: 0">
+<p class="eye" style="margin: 0 0 12px">Experimente</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.02">Faça você mesma a <em class="goldtxt">harmonização</em></h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #5A4A40; max-width: 440px">Escolha um caso real da Dra. Candida, toque nos pontos dourados como se estivesse aplicando e veja o resultado aparecer.</p>
+
+<div class="simpanel" style="margin-top: 30px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.45); border-radius: 24px; padding: 22px 22px 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">${v.cs.pname}</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1; color: #2A1F1A">${v.pct}%</span>
+</div>
+<svg role="img" aria-label="Seringa mostrando o quanto já foi aplicado" viewBox="0 0 320 56" style="display: block; width: 100%; margin-top: 12px">
+<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E3C0"></stop><stop offset=".5" stop-color="#C9A266"></stop><stop offset="1" stop-color="#9C7A45"></stop></linearGradient></defs>
+<rect x="${v.plX}" y="25" width="70" height="6" rx="3" fill="#2A1F1A"></rect>
+<rect x="${v.plHead}" y="14" width="6" height="28" rx="2" fill="#2A1F1A"></rect>
+<rect x="66" y="12" width="200" height="32" rx="10" fill="#FFFFFF" stroke="#B8925A" stroke-width="1.4"></rect>
+<rect x="${v.liqX}" y="16" width="${v.liqW}" height="24" rx="7" fill="url(#gl)" style="transition: all .6s cubic-bezier(.2,.7,.2,1)"></rect>
+<g stroke="#B8925A" stroke-width="1"><path d="M106 12v8M146 12v8M186 12v8M226 12v8"></path></g>
+<rect x="60" y="8" width="6" height="40" rx="2" fill="#B8925A"></rect>
+<path d="M266 22h22v12h-22z" fill="#FFFFFF" stroke="#B8925A" stroke-width="1.4"></path>
+<path d="M288 28h30" stroke="#2A1F1A" stroke-width="1.6" stroke-linecap="round"></path>
+</svg>
+<p aria-live="polite" style="margin: 12px 0 0; font-size: 14px; color: #5A4A40; min-height: 22px">${v.msg}</p>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" class="btn goldbtn" onClick="${v.applyAll}" style="border: 0; cursor: pointer; font: 700 14px Manrope, sans-serif; min-height: 48px; padding: 0 22px; border-radius: 999px; color: #2A1F1A">Aplicar tudo</button>
+<button type="button" onClick="${v.reset}" style="background: transparent; cursor: pointer; font: 700 14px Manrope, sans-serif; min-height: 48px; padding: 0 22px; border-radius: 999px; color: #2A1F1A; border: 1px solid rgba(42,31,26,.25)">Recomeçar</button>
+</div>
+</div>
+<button type="button" onClick="${v.csWant}" style="${v.csWantStyle}">${v.csWantText}</button>
+<p style="margin: 14px 0 0; font-size: 12px; color: #6B5A4E">Resultado real de paciente, divulgado com autorização. Os resultados variam de pessoa para pessoa.</p>
+<a class="btn" href="resultados/" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 8px; border-radius: 999px; background: #2A1F1A; color: #F3E3C0; text-decoration: none; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="display: flex"><img src="img/casos/c15-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A" /><img src="img/casos/c18-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /><img src="img/casos/c22-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /></span>Ver galeria com 31 casos reais<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+
+<div class="rv simcol" style="flex: 1 1 520px; min-width: 0">
+<div class="chips" role="tablist" aria-label="Casos reais" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -22px 16px; padding: 4px 22px">
+${(v.cases||[]).map((k) => html`
+<button type="button" role="tab" aria-selected="${k.sel}" onClick="${k.pick}" style="${k.style}"><img src="${k.thumb}" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; border: 1px solid rgba(184,146,90,.6)" />${k.label}</button>
+`)}
+</div>
+<div style="position: relative; padding: 10px; border-radius: 30px; background: linear-gradient(135deg, #9C7A45, #F3E3C0 40%, #B8925A 65%, #E9D3A3); box-shadow: 0 50px 90px -50px rgba(90,62,30,.8)">
+<div class="sim" style="position: relative; aspect-ratio: ${v.cs.ar}; border-radius: 22px; overflow: hidden; background: #161616; touch-action: manipulation">
+<img src="${v.cs.b}" alt="${v.cs.altB}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" />
+<img src="${v.cs.a}" alt="${v.cs.altA}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s; opacity: ${v.afterOp}; ${v.maskCss}" />
+${(v.pts||[]).map((t) => html`
+<button type="button" onClick="${t.apply}" aria-label="${t.label}" style="position: absolute; left: ${t.x}%; top: ${t.y}%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: inherit; ${t.hide}">
+${t.todo ? html`
+<span aria-hidden="true" class="ping" style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: rgba(233,211,163,.9)"></span>
+<span aria-hidden="true" style="position: relative; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6E2, #E9D3A3 45%, #9C7A45); box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 4px 10px rgba(0,0,0,.35)"></span>
+` : null}
+
+</button>
+`)}
+<span class="pop" style="position: absolute; left: 14px; top: 14px; background: rgba(22,22,22,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #F3E3C0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(233,211,163,.4)">${v.stage}</span>
+</div>
+</div>
+<button type="button" onPointerDown="${v.peekOn}" onPointerUp="${v.peekOff}" onPointerLeave="${v.peekOff}" onPointerCancel="${v.peekOff}" style="margin: 16px auto 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #2A1F1A; color: #F3E3C0; border: 0; cursor: pointer; font: 700 14px Manrope, sans-serif; user-select: none; -webkit-user-select: none; touch-action: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Segure para ver o antes</button>
+</div>
+</div>
+</section>
+
 
 
 <div aria-hidden="true" style="color: #E6CDA0; padding: 20px 0; border-top: 1px solid #B8925A; border-bottom: 1px solid #B8925A; overflow: hidden; white-space: nowrap; background-color: #5a4a40; background-image: none">
@@ -736,70 +800,7 @@ ${v.toxMode ? html`
 </section>
 
 
-<section id="resultados" style="background: #EFE4D6; padding: clamp(80px, 10vw, 130px) 22px; position: relative; overflow: hidden">
-<div aria-hidden="true" class="par" style="position: absolute; left: -120px; top: 60px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(184,146,90,.35)"></div>
-<div class="simrow" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center; position: relative">
-<div class="rv simleft" style="flex: 1 1 360px; min-width: 0">
-<p class="eye" style="margin: 0 0 12px">Experimente</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.02">Faça você mesma a <em class="goldtxt">harmonização</em></h2>
-<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #5A4A40; max-width: 440px">Escolha um caso real da Dra. Candida, toque nos pontos dourados como se estivesse aplicando e veja o resultado aparecer.</p>
-
-<div class="simpanel" style="margin-top: 30px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.45); border-radius: 24px; padding: 22px 22px 20px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-<span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #8A6A3B">${v.cs.pname}</span>
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1; color: #2A1F1A">${v.pct}%</span>
-</div>
-<svg role="img" aria-label="Seringa mostrando o quanto já foi aplicado" viewBox="0 0 320 56" style="display: block; width: 100%; margin-top: 12px">
-<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E3C0"></stop><stop offset=".5" stop-color="#C9A266"></stop><stop offset="1" stop-color="#9C7A45"></stop></linearGradient></defs>
-<rect x="${v.plX}" y="25" width="70" height="6" rx="3" fill="#2A1F1A"></rect>
-<rect x="${v.plHead}" y="14" width="6" height="28" rx="2" fill="#2A1F1A"></rect>
-<rect x="66" y="12" width="200" height="32" rx="10" fill="#FFFFFF" stroke="#B8925A" stroke-width="1.4"></rect>
-<rect x="${v.liqX}" y="16" width="${v.liqW}" height="24" rx="7" fill="url(#gl)" style="transition: all .6s cubic-bezier(.2,.7,.2,1)"></rect>
-<g stroke="#B8925A" stroke-width="1"><path d="M106 12v8M146 12v8M186 12v8M226 12v8"></path></g>
-<rect x="60" y="8" width="6" height="40" rx="2" fill="#B8925A"></rect>
-<path d="M266 22h22v12h-22z" fill="#FFFFFF" stroke="#B8925A" stroke-width="1.4"></path>
-<path d="M288 28h30" stroke="#2A1F1A" stroke-width="1.6" stroke-linecap="round"></path>
-</svg>
-<p aria-live="polite" style="margin: 12px 0 0; font-size: 14px; color: #5A4A40; min-height: 22px">${v.msg}</p>
-<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" class="btn goldbtn" onClick="${v.applyAll}" style="border: 0; cursor: pointer; font: 700 14px Manrope, sans-serif; min-height: 48px; padding: 0 22px; border-radius: 999px; color: #2A1F1A">Aplicar tudo</button>
-<button type="button" onClick="${v.reset}" style="background: transparent; cursor: pointer; font: 700 14px Manrope, sans-serif; min-height: 48px; padding: 0 22px; border-radius: 999px; color: #2A1F1A; border: 1px solid rgba(42,31,26,.25)">Recomeçar</button>
-</div>
-</div>
-<button type="button" onClick="${v.csWant}" style="${v.csWantStyle}">${v.csWantText}</button>
-<p style="margin: 14px 0 0; font-size: 12px; color: #6B5A4E">Resultado real de paciente, divulgado com autorização. Os resultados variam de pessoa para pessoa.</p>
-<a class="btn" href="resultados/" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 8px; border-radius: 999px; background: #2A1F1A; color: #F3E3C0; text-decoration: none; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="display: flex"><img src="img/casos/c15-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A" /><img src="img/casos/c18-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /><img src="img/casos/c22-antes.jpg" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2A1F1A; margin-left: -12px" /></span>Ver galeria com 31 casos reais<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
-
-<div class="rv simcol" style="flex: 1 1 520px; min-width: 0">
-<div class="chips" role="tablist" aria-label="Casos reais" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -22px 16px; padding: 4px 22px">
-${(v.cases||[]).map((k) => html`
-<button type="button" role="tab" aria-selected="${k.sel}" onClick="${k.pick}" style="${k.style}"><img src="${k.thumb}" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; border: 1px solid rgba(184,146,90,.6)" />${k.label}</button>
-`)}
-</div>
-<div style="position: relative; padding: 10px; border-radius: 30px; background: linear-gradient(135deg, #9C7A45, #F3E3C0 40%, #B8925A 65%, #E9D3A3); box-shadow: 0 50px 90px -50px rgba(90,62,30,.8)">
-<div class="sim" style="position: relative; aspect-ratio: ${v.cs.ar}; border-radius: 22px; overflow: hidden; background: #161616; touch-action: manipulation">
-<img src="${v.cs.b}" alt="${v.cs.altB}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" />
-<img src="${v.cs.a}" alt="${v.cs.altA}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s; opacity: ${v.afterOp}; ${v.maskCss}" />
-${(v.pts||[]).map((t) => html`
-<button type="button" onClick="${t.apply}" aria-label="${t.label}" style="position: absolute; left: ${t.x}%; top: ${t.y}%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: inherit; ${t.hide}">
-${t.todo ? html`
-<span aria-hidden="true" class="ping" style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: rgba(233,211,163,.9)"></span>
-<span aria-hidden="true" style="position: relative; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6E2, #E9D3A3 45%, #9C7A45); box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 4px 10px rgba(0,0,0,.35)"></span>
-` : null}
-
-</button>
-`)}
-<span class="pop" style="position: absolute; left: 14px; top: 14px; background: rgba(22,22,22,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #F3E3C0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(233,211,163,.4)">${v.stage}</span>
-</div>
-</div>
-<button type="button" onPointerDown="${v.peekOn}" onPointerUp="${v.peekOff}" onPointerLeave="${v.peekOff}" onPointerCancel="${v.peekOff}" style="margin: 16px auto 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #2A1F1A; color: #F3E3C0; border: 0; cursor: pointer; font: 700 14px Manrope, sans-serif; user-select: none; -webkit-user-select: none; touch-action: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Segure para ver o antes</button>
-</div>
-</div>
-</section>
-
-
-<section style="background: #EFE4D6; padding: 0 22px clamp(80px, 10vw, 130px)">
+<section style="background: #EFE4D6; padding: clamp(60px, 8vw, 100px) 22px clamp(80px, 10vw, 130px)">
 <div class="rv skinrow" style="max-width: 1240px; margin: 0 auto; border-radius: 36px; background: #FBF7F1; border: 1px solid rgba(184,146,90,.4); padding: clamp(26px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 36px 60px; align-items: center">
 <div class="skinc" style="flex: 0 1 340px; min-width: 0; width: 100%; max-width: 340px; margin: 0 auto; position: relative; aspect-ratio: 1">
 <div aria-hidden="true" style="position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(184,146,90,.45)"></div>
